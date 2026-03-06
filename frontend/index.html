@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 
+        Meta tags for proper rendering and character encoding.
+        viewport is essential for mobile responsiveness.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple PDF ChatBot</title>
+    
+    <!-- Link to our CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main container to hold the entire app centered on screen -->
+    <div class="app-container">
+        
+        <!-- Header section with Title -->
+        <header>
+            <h1>📄 Chat with PDF</h1>
+            <p>Upload a PDF and ask questions about it</p>
+        </header>
+        
+        <!-- 
+            File Upload Section 
+            This part lets the user pick a file and send it to the backend.
+        -->
+        <div class="upload-section">
+            <input type="file" id="pdf-upload" accept=".pdf" title="Select a PDF file">
+            <button onclick="uploadFile()">Upload PDF</button>
+            
+            <!-- This span is used to show "Uploading..." or "Done!" -->
+            <span id="upload-status"></span>
+        </div>
+
+        <!-- 
+            Chat Box 
+            This is where the conversation history appears.
+            We use a separate div for messages to make scrolling easier.
+        -->
+        <div class="chat-box" id="chat-box">
+            <!-- Initial welcome message from the bot -->
+            <div class="message bot-message">
+                Hello! Please upload a PDF file above to start chatting.
+            </div>
+        </div>
+
+        <!-- 
+            Input Section
+            Where the user types their question and clicks send.
+        -->
+        <div class="input-area">
+            <input 
+                type="text" 
+                id="user-input" 
+                placeholder="Type your question here..." 
+                onkeypress="handleKeyPress(event)"
+            >
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+    <!-- Link to our JavaScript file for logic -->
+    <script src="script.js"></script>
+
+</body>
+</html>

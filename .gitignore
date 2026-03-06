@@ -1,0 +1,22 @@
+# Environment variables
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+
+# Vector Database
+chroma_db/
+
+# Uploads
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
